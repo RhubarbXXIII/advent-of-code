@@ -13,8 +13,8 @@ type position3d struct {
 	x, y, z int
 }
 
-func (this position3d) distanceSquaredTo(other position3d) int {
-	return (other.x-this.x)*(other.x-this.x) + (other.y-this.y)*(other.y-this.y) + (other.z-this.z)*(other.z-this.z)
+func distanceSquared(a, b position3d) int {
+	return (b.x-a.x)*(b.x-a.x) + (b.y-a.y)*(b.y-a.y) + (b.z-a.z)*(b.z-a.z)
 }
 
 func parseInput(input string) []position3d {
@@ -46,7 +46,7 @@ func part1(input string) string {
 	}
 
 	slices.SortFunc(pairs, func(left, right [2]position3d) int {
-		return left[0].distanceSquaredTo(left[1]) - right[0].distanceSquaredTo(right[1])
+		return distanceSquared(left[0], left[1]) - distanceSquared(right[0], right[1])
 	})
 
 	circuits := []map[position3d]bool{}
@@ -103,7 +103,7 @@ func part2(input string) string {
 	}
 
 	slices.SortFunc(pairs, func(left, right [2]position3d) int {
-		return left[0].distanceSquaredTo(left[1]) - right[0].distanceSquaredTo(right[1])
+		return distanceSquared(left[0], left[1]) - distanceSquared(right[0], right[1])
 	})
 
 	boxesSeen := map[position3d]bool{}
