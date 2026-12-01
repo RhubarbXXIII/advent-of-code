@@ -9,3 +9,6 @@ __pycache__/
 # Dart
 .dart_tool/
 pubspec.lock
+
+# Environment
+.env

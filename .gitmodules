@@ -1,3 +1,3 @@
 [submodule "input"]
 	path = input
-	url = git@github.com:RhubarbXXIII/AdventOfCodeInput.git
+	url = ../advent-of-code-input.git
